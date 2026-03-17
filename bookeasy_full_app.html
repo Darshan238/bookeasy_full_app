@@ -1,0 +1,692 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary)}
+.wrap{display:flex;justify-content:center;padding:1.5rem 1rem 2rem}
+.phone{width:360px;background:var(--color-background-primary);border-radius:40px;border:1px solid var(--color-border-secondary);overflow:hidden;position:relative;box-shadow:0 0 0 8px var(--color-background-secondary),0 24px 64px rgba(0,0,0,.12)}
+.sb{background:#4F7EF5;padding:14px 22px 10px;display:flex;justify-content:space-between;align-items:center}
+.sb span{color:#fff;font-size:11px;font-weight:500}
+.screens{position:relative;min-height:620px}
+.sc{display:none;flex-direction:column;min-height:620px;background:var(--color-background-primary)}
+.sc.on{display:flex}
+
+/* SPLASH */
+#sc-splash{align-items:center;justify-content:center;background:#4F7EF5;gap:12px}
+.splash-logo{width:72px;height:72px;background:rgba(255,255,255,.25);border-radius:22px;display:flex;align-items:center;justify-content:center}
+.splash-logo svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+#sc-splash h1{color:#fff;font-size:24px;font-weight:500}
+#sc-splash p{color:rgba(255,255,255,.7);font-size:13px}
+.spin{width:28px;height:28px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-top:20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* LOGIN */
+.auth-hero{background:#4F7EF5;padding:36px 24px 32px;text-align:center}
+.auth-icon{width:56px;height:56px;background:rgba(255,255,255,.22);border-radius:16px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.auth-icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.auth-hero h2{color:#fff;font-size:20px;font-weight:500;margin-bottom:3px}
+.auth-hero p{color:rgba(255,255,255,.72);font-size:13px}
+.auth-body{padding:24px 22px;flex:1}
+.fl{margin-bottom:14px}
+.fl label{font-size:12px;color:var(--color-text-secondary);margin-bottom:5px;display:block}
+.fl input{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:10px;padding:11px 14px;font-size:14px;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;transition:.15s}
+.fl input:focus{border-color:#4F7EF5;background:var(--color-background-primary)}
+.btn{width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;font-size:14px;font-weight:500;transition:opacity .15s,transform .1s;display:block;text-align:center}
+.btn:active{opacity:.8;transform:scale(.98)}
+.bp{background:#4F7EF5;color:#fff;margin-top:4px}
+.bs{background:transparent;border:0.5px solid var(--color-border-secondary);color:var(--color-text-primary);margin-top:10px}
+.divtxt{text-align:center;font-size:12px;color:var(--color-text-tertiary);margin:14px 0}
+.link-txt{color:#4F7EF5;cursor:pointer;text-decoration:underline}
+.err-box{background:#FEE2E2;border:0.5px solid #FCA5A5;border-radius:8px;padding:9px 12px;font-size:12px;color:#991B1B;margin-bottom:12px;display:none}
+
+/* HOME */
+.hdr{background:#4F7EF5;padding:20px 22px 26px}
+.hdr-row{display:flex;justify-content:space-between;align-items:flex-start}
+.hdr-greet{color:rgba(255,255,255,.8);font-size:12px;margin-bottom:3px}
+.hdr-name{color:#fff;font-size:18px;font-weight:500}
+.notif-btn{width:34px;height:34px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.notif-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.notif-dot{width:8px;height:8px;background:#FF6B6B;border-radius:50%;position:absolute;top:6px;right:6px;border:1.5px solid #4F7EF5}
+.search{background:rgba(255,255,255,.2);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-top:14px;cursor:pointer}
+.search svg{width:14px;height:14px;stroke:rgba(255,255,255,.7);fill:none;stroke-width:2}
+.search span{color:rgba(255,255,255,.7);font-size:13px}
+.cats{display:flex;gap:8px;padding:14px 22px 6px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex-shrink:0;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:.15s}
+.cat.on{background:#EEF2FF;color:#4F7EF5;border-color:#4F7EF5}
+.sec-hd{padding:14px 22px 8px;font-size:13px;font-weight:500;color:var(--color-text-primary);display:flex;justify-content:space-between;align-items:center}
+.sec-hd span{font-size:12px;color:#4F7EF5;cursor:pointer}
+.slist{padding:0 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.scard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s}
+.scard:active{background:var(--color-background-secondary)}
+.sico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.si{flex:1}
+.sn{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.ss{font-size:12px;color:var(--color-text-secondary)}
+.sr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.sp{font-size:14px;font-weight:500;color:#4F7EF5}
+.star{font-size:11px;color:#F59E0B}
+.upnext{margin:0 22px 4px;background:linear-gradient(135deg,#4F7EF5,#7C5CF5);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.un-ico{width:42px;height:42px;background:rgba(255,255,255,.2);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.un-info{flex:1}
+.un-label{font-size:10px;color:rgba(255,255,255,.7);margin-bottom:2px}
+.un-name{font-size:13px;font-weight:500;color:#fff}
+.un-time{font-size:11px;color:rgba(255,255,255,.7)}
+.un-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:11px;font-weight:500;padding:6px 10px;border-radius:8px;cursor:pointer;flex-shrink:0}
+
+/* BOOKING */
+.topbar{padding:14px 22px 10px;display:flex;align-items:center;gap:10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.bk{width:30px;height:30px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--color-text-secondary);flex-shrink:0}
+.tb-title{font-size:15px;font-weight:500;color:var(--color-text-primary);flex:1}
+.bkbody{padding:16px 22px;overflow-y:auto}
+.bk-svc{background:var(--color-background-secondary);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.b-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:10px;letter-spacing:.02em}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.dc{border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;background:var(--color-background-secondary);transition:.15s}
+.dc.on{background:#4F7EF5;border-color:#4F7EF5}
+.dc.on .dd,.dc.on .dn{color:#fff}
+.dd{font-size:10px;color:var(--color-text-secondary);margin-bottom:2px}
+.dn{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.tc{border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:9px 4px;text-align:center;cursor:pointer;font-size:12px;font-weight:500;color:var(--color-text-secondary);background:var(--color-background-secondary);transition:.15s;line-height:1.4}
+.tc.on{background:#4F7EF5;border-color:#4F7EF5;color:#fff}
+.tc.busy{opacity:.4;cursor:default}
+.note-box{background:var(--color-background-secondary);border-radius:10px;border:0.5px solid var(--color-border-tertiary);padding:10px 14px;width:100%;font-size:13px;color:var(--color-text-primary);resize:none;outline:none;height:70px;font-family:var(--font-sans);margin-bottom:18px}
+
+/* CONFIRM */
+.cfbody{padding:24px 22px;flex:1;display:flex;flex-direction:column}
+.cf-ico{width:68px;height:68px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.cf-ico svg{width:32px;height:32px;stroke:#059669;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cf-title{text-align:center;font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.cf-sub{text-align:center;font-size:13px;color:var(--color-text-secondary);margin-bottom:20px}
+.sumcard{background:var(--color-background-secondary);border-radius:14px;padding:16px;margin-bottom:14px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.srow:last-child{border-bottom:none}
+.sk{font-size:13px;color:var(--color-text-secondary)}
+.sv{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.bid{text-align:center;font-size:11px;color:var(--color-text-tertiary);margin-bottom:16px}
+.cf-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+
+/* MY BOOKINGS */
+.bklist{padding:0 22px;display:flex;flex-direction:column;gap:10px;flex:1;padding-top:14px}
+.bkitem{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;padding:14px;cursor:pointer;transition:.15s}
+.bkitem:active{background:var(--color-background-secondary)}
+.bki-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bki-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.bki-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.bki-sub{font-size:11px;color:var(--color-text-secondary)}
+.badge{font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px;margin-left:auto;flex-shrink:0}
+.badge.green{background:#D1FAE5;color:#065F46}
+.badge.blue{background:#EEF2FF;color:#3730A3}
+.badge.gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.bki-row{display:flex;gap:14px}
+.bki-detail{font-size:11px;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--color-text-tertiary);font-size:13px}
+.empty-ico{font-size:40px}
+
+/* NOTIFICATIONS */
+.nlist{padding:0 22px;display:flex;flex-direction:column;gap:0;flex:1;padding-top:6px}
+.nitem{padding:14px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;gap:12px;cursor:pointer}
+.nitem.unread{background:transparent}
+.n-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.n-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.n-body{font-size:12px;color:var(--color-text-secondary);line-height:1.4}
+.n-time{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
+.unread-dot{width:7px;height:7px;border-radius:50%;background:#4F7EF5;flex-shrink:0;margin-top:4px}
+
+/* PROFILE */
+.prof-hdr{background:#4F7EF5;padding:24px 22px 36px;text-align:center}
+.av{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:500;color:#fff;border:2.5px solid rgba(255,255,255,.5)}
+.prof-name{color:#fff;font-size:17px;font-weight:500}
+.prof-email{color:rgba(255,255,255,.75);font-size:12px;margin-top:2px}
+.prof-stats{display:flex;gap:0;margin:0 22px;margin-top:-18px;background:var(--color-background-primary);border-radius:14px;border:0.5px solid var(--color-border-tertiary);overflow:hidden}
+.ps{flex:1;padding:14px 10px;text-align:center;border-right:0.5px solid var(--color-border-tertiary)}
+.ps:last-child{border-right:none}
+.ps-num{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.ps-lbl{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.pmenu{padding:16px 22px;display:flex;flex-direction:column;gap:4px}
+.prow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;cursor:pointer;transition:.15s}
+.prow:active{background:var(--color-background-secondary)}
+.prow-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.prow-txt{flex:1;font-size:14px;color:var(--color-text-primary)}
+.prow-arr{font-size:16px;color:var(--color-text-tertiary)}
+.prow.danger .prow-txt{color:#DC2626}
+
+/* SERVICE DETAIL */
+.sdimg{height:180px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.sdbody{padding:20px 22px;flex:1}
+.sd-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.sd-name{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.sd-price{font-size:18px;font-weight:500;color:#4F7EF5}
+.sd-meta{display:flex;gap:12px;margin-bottom:14px}
+.sd-chip{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);padding:5px 10px;border-radius:8px}
+.sd-about{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:16px}
+.rev-row{display:flex;gap:10px;margin-bottom:14px}
+.rev{background:var(--color-background-secondary);border-radius:10px;padding:12px;flex:1}
+.rev-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.rev-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;flex-shrink:0}
+.rev-name{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.rev-stars{font-size:11px;color:#F59E0B}
+.rev-txt{font-size:11px;color:var(--color-text-secondary);line-height:1.4}
+
+/* SEARCH SCREEN */
+.search-sc{padding:0 22px;flex:1}
+.search-inp-wrap{position:relative;margin-bottom:14px}
+.search-inp{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:12px;padding:12px 14px 12px 38px;font-size:14px;background:var(--color-background-secondary);color:var(--color-text-primary);outline:none}
+.search-inp:focus{border-color:#4F7EF5}
+.search-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;pointer-events:none;color:var(--color-text-tertiary)}
+.res-label{font-size:12px;color:var(--color-text-tertiary);margin-bottom:10px}
+
+/* CALENDAR ADD MODAL */
+.modal-wrap{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:50;display:none}
+.modal-wrap.on{display:flex}
+.modal{background:var(--color-background-primary);border-radius:22px 22px 0 0;padding:20px 22px 28px;width:100%}
+.modal-handle{width:36px;height:4px;background:var(--color-border-secondary);border-radius:2px;margin:0 auto 16px}
+.modal-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:16px}
+.cal-opts{display:flex;flex-direction:column;gap:8px}
+.cal-opt{display:flex;align-items:center;gap:12px;padding:13px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:12px;cursor:pointer;transition:.15s}
+.cal-opt:active{background:var(--color-background-secondary)}
+.cal-opt-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.cal-opt-txt{font-size:14px;color:var(--color-text-primary)}
+
+/* BOTTOM NAV */
+.bnav{display:flex;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);padding:10px 0 16px}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:.38;transition:.15s;position:relative}
+.ni.on{opacity:1}
+.ni svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ni span{font-size:10px;color:var(--color-text-secondary)}
+.ni.on svg{stroke:#4F7EF5}
+.ni.on span{color:#4F7EF5}
+.ni-badge{position:absolute;top:0;right:50%;margin-right:-18px;background:#FF6B6B;color:#fff;font-size:9px;font-weight:500;padding:1px 5px;border-radius:10px}
+
+/* TOAST */
+.toast{position:absolute;bottom:88px;left:18px;right:18px;background:#1e293b;color:#fff;border-radius:12px;padding:12px 16px;font-size:13px;text-align:center;z-index:100;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* LOADING OVERLAY */
+.lov{position:absolute;inset:0;background:var(--color-background-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:60}
+.lov-ico{width:56px;height:56px;background:#4F7EF5;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.lov-ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.lov-txt{font-size:13px;color:var(--color-text-secondary)}
+.lov-spin{width:30px;height:30px;border:2.5px solid var(--color-border-tertiary);border-top-color:#4F7EF5;border-radius:50%;animation:spin .7s linear infinite}
+</style>
+
+<div class="wrap">
+ <div class="phone" id="ph">
+  <div class="sb"><span>9:41</span><span>●●● 5G 🔋</span></div>
+  <div class="screens" id="screens">
+
+   <!-- SPLASH -->
+   <div class="sc on" id="sc-splash">
+    <div class="splash-logo"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+    <h1>BookEasy</h1>
+    <p>Book services in seconds</p>
+    <div class="spin"></div>
+   </div>
+
+   <!-- LOGIN -->
+   <div class="sc" id="sc-login">
+    <div class="auth-hero">
+     <div class="auth-icon"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+     <h2>Welcome back</h2>
+     <p>Sign in to your account</p>
+    </div>
+    <div class="auth-body">
+     <div class="err-box" id="login-err">Invalid email or password. Try demo@bookeasy.app</div>
+     <div class="fl"><label>Email address</label><input type="email" id="li-email" value="demo@bookeasy.app" placeholder="you@email.com"></div>
+     <div class="fl"><label>Password</label><input type="password" id="li-pass" value="password" placeholder="••••••••"></div>
+     <div style="text-align:right;margin-bottom:12px"><span class="link-txt" style="font-size:12px" onclick="showToast('Reset link sent to your email ✉️')">Forgot password?</span></div>
+     <button class="btn bp" onclick="doLogin()">Sign in</button>
+     <div class="divtxt">Don't have an account? <span class="link-txt" onclick="go('sc-register')">Register</span></div>
+    </div>
+   </div>
+
+   <!-- REGISTER -->
+   <div class="sc" id="sc-register">
+    <div class="auth-hero" style="padding:28px 24px 24px">
+     <div class="auth-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg></div>
+     <h2>Create account</h2>
+     <p>It's free and takes 30 seconds</p>
+    </div>
+    <div class="auth-body">
+     <div class="fl"><label>Full name</label><input id="r-name" placeholder="John Smith" value=""></div>
+     <div class="fl"><label>Email</label><input id="r-email" type="email" placeholder="you@email.com"></div>
+     <div class="fl"><label>Phone</label><input id="r-phone" placeholder="+91 98765 43210"></div>
+     <div class="fl"><label>Password</label><input id="r-pass" type="password" placeholder="Min 8 characters"></div>
+     <button class="btn bp" onclick="doRegister()">Create account</button>
+     <div class="divtxt">Already have an account? <span class="link-txt" onclick="go('sc-login')">Sign in</span></div>
+    </div>
+   </div>
+
+   <!-- HOME -->
+   <div class="sc" id="sc-home">
+    <div class="hdr">
+     <div class="hdr-row">
+      <div><div class="hdr-greet">Good morning 👋</div><div class="hdr-name" id="hdr-name">Rahul</div></div>
+      <div class="notif-btn" onclick="goNotif()"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="notif-dot" id="notif-dot"></div></div>
+     </div>
+     <div class="search" onclick="go('sc-search')">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Search services...</span>
+     </div>
+    </div>
+    <div class="cats" id="cat-row"></div>
+    <div id="upnext-wrap"></div>
+    <div class="sec-hd">Popular services <span onclick="go('sc-search')">See all</span></div>
+    <div class="slist" id="slist"></div>
+    <div style="height:12px"></div>
+    <div class="bnav">
+     <div class="ni on" onclick="navTo('sc-home',this)" data-sc="sc-home">
+      <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+     </div>
+     <div class="ni" onclick="navTo('sc-mybookings',this)" data-sc="sc-mybookings">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Bookings</span>
+      <div class="ni-badge" id="bk-badge" style="display:none">2</div>
+     </div>
+     <div class="ni" onclick="navTo('sc-profile',this)" data-sc="sc-profile">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><span>Profile</span>
+     </div>
+    </div>
+   </div>
+
+   <!-- SEARCH -->
+   <div class="sc" id="sc-search">
+    <div class="topbar">
+     <div class="bk" onclick="go('sc-home')">←</div>
+     <div class="tb-title">Search</div>
+    </div>
+    <div style="padding:14px 22px 0">
+     <div class="search-inp-wrap">
+      <svg class="search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-inp" id="sinp" placeholder="Search services..." oninput="doSearch()">
+     </div>
+    </div>
+    <div class="search-sc">
+     <div class="res-label" id="res-label">All services</div>
+     <div id="sres" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+   </div>
+
+   <!-- SERVICE DETAIL -->
+   <div class="sc" id="sc-detail">
+    <div class="topbar" style="position:absolute;top:0;left:0;right:0;background:transparent;border:none;z-index:5">
+     <div class="bk" onclick="history.back()||go('sc-home')" id="detail-back">←</div>
+     <div style="flex:1"></div>
+     <div class="bk" onclick="showToast('Added to favourites ❤️')">♡</div>
+    </div>
+    <div class="sdimg" id="sd-img"></div>
+    <div class="sdbody">
+     <div class="sd-top">
+      <div class="sd-name" id="sd-name"></div>
+      <div class="sd-price" id="sd-price"></div>
+     </div>
+     <div class="sd-meta" id="sd-meta"></div>
+     <div class="sd-about" id="sd-about"></div>
+     <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">Reviews</div>
+     <div class="rev-row" id="sd-revs"></div>
+     <button class="btn bp" id="book-now-btn">Book now</button>
+    </div>
+   </div>
+
+   <!-- BOOKING -->
+   <div class="sc" id="sc-booking">
+    <div class="topbar">
+     <div class="bk" id="booking-back" onclick="go('sc-detail')">←</div>
+     <div class="tb-title">Book appointment</div>
+    </div>
+    <div class="bkbody">
+     <div class="bk-svc" id="bk-svc"></div>
+     <div class="b-label">SELECT DATE</div>
+     <div class="dgrid" id="dgrid"></div>
+     <div class="b-label">AVAILABLE TIMES</div>
+     <div class="tgrid" id="tgrid"></div>
+     <div class="b-label">NOTES (OPTIONAL)</div>
+     <textarea class="note-box" id="bk-note" placeholder="Any special requests or notes..."></textarea>
+     <button class="btn bp" onclick="doConfirm()">Confirm booking →</button>
+    </div>
+   </div>
+
+   <!-- CONFIRM -->
+   <div class="sc" id="sc-confirm">
+    <div class="topbar">
+     <div style="flex:1"></div>
+     <div class="tb-title" style="text-align:center">Booking confirmed</div>
+     <div style="flex:1"></div>
+    </div>
+    <div class="cfbody">
+     <div class="cf-ico"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+     <div class="cf-title">You're all set!</div>
+     <div class="cf-sub">Your appointment has been booked successfully</div>
+     <div class="sumcard" id="sumcard"></div>
+     <div class="bid" id="bid"></div>
+     <div class="cf-actions">
+      <button class="btn bp" onclick="showCalModal()">Add to calendar</button>
+      <button class="btn bs" onclick="go('sc-mybookings')">View my bookings</button>
+      <button class="btn bs" onclick="navTo('sc-home',null)">Back to home</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- MY BOOKINGS -->
+   <div class="sc" id="sc-mybookings">
+    <div class="topbar">
+     <div class="bk" onclick="go('sc-home')">←</div>
+     <div class="tb-title">My Bookings</div>
+    </div>
+    <div class="bklist" id="bklist"></div>
+    <div style="height:12px"></div>
+   </div>
+
+   <!-- NOTIFICATIONS -->
+   <div class="sc" id="sc-notif">
+    <div class="topbar">
+     <div class="bk" onclick="go('sc-home')">←</div>
+     <div class="tb-title">Notifications</div>
+    </div>
+    <div class="nlist" id="nlist"></div>
+   </div>
+
+   <!-- PROFILE -->
+   <div class="sc" id="sc-profile">
+    <div class="prof-hdr">
+     <div class="av" id="prof-av">R</div>
+     <div class="prof-name" id="prof-name">Rahul Sharma</div>
+     <div class="prof-email" id="prof-email">demo@bookeasy.app</div>
+    </div>
+    <div class="prof-stats">
+     <div class="ps"><div class="ps-num" id="ps-total">0</div><div class="ps-lbl">Bookings</div></div>
+     <div class="ps"><div class="ps-num">4.9</div><div class="ps-lbl">Rating</div></div>
+     <div class="ps"><div class="ps-num">2</div><div class="ps-lbl">Reviews</div></div>
+    </div>
+    <div class="pmenu">
+     <div class="prow" onclick="showToast('Opening edit profile...')">
+      <div class="prow-ico" style="background:#EEF2FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F7EF5" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      <div class="prow-txt">Edit profile</div><div class="prow-arr">›</div>
+     </div>
+     <div class="prow" onclick="go('sc-mybookings')">
+      <div class="prow-ico" style="background:#D1FAE5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div class="prow-txt">My bookings</div><div class="prow-arr">›</div>
+     </div>
+     <div class="prow" onclick="showToast('Payment methods coming soon...')">
+      <div class="prow-ico" style="background:#FEF3C7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+      <div class="prow-txt">Payment methods</div><div class="prow-arr">›</div>
+     </div>
+     <div class="prow" onclick="goNotif()">
+      <div class="prow-ico" style="background:#FCE7F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+      <div class="prow-txt">Notifications</div><div class="prow-arr">›</div>
+     </div>
+     <div class="prow" onclick="showToast('App settings coming soon...')">
+      <div class="prow-ico" style="background:var(--color-background-secondary)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+      <div class="prow-txt">Settings</div><div class="prow-arr">›</div>
+     </div>
+     <div class="prow danger" onclick="doLogout()">
+      <div class="prow-ico" style="background:#FEE2E2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
+      <div class="prow-txt">Sign out</div><div class="prow-arr">›</div>
+     </div>
+    </div>
+   </div>
+
+   <!-- LOADING OVERLAY -->
+   <div class="lov" id="lov" style="display:none">
+    <div class="lov-ico"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
+    <div class="lov-spin"></div>
+    <div class="lov-txt" id="lov-txt">Loading...</div>
+   </div>
+
+   <!-- CALENDAR MODAL -->
+   <div class="modal-wrap" id="cal-modal" onclick="hideCalModal(event)">
+    <div class="modal">
+     <div class="modal-handle"></div>
+     <div class="modal-title">Add to calendar</div>
+     <div class="cal-opts">
+      <div class="cal-opt" onclick="calPicked('Google Calendar')"><div class="cal-opt-ico" style="background:#EEF2FF">📅</div><div class="cal-opt-txt">Google Calendar</div></div>
+      <div class="cal-opt" onclick="calPicked('Apple Calendar')"><div class="cal-opt-ico" style="background:#F0FFF4">🍎</div><div class="cal-opt-txt">Apple Calendar</div></div>
+      <div class="cal-opt" onclick="calPicked('Outlook')"><div class="cal-opt-ico" style="background:#EFF6FF">📧</div><div class="cal-opt-txt">Outlook</div></div>
+      <button class="btn bs" onclick="hideCalModal()">Cancel</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="toast" id="toast"></div>
+  </div>
+ </div>
+</div>
+
+<script>
+const SVCS=[
+ {id:1,name:"Deep Tissue Massage",sub:"60 min · Health",price:"₹1,200",icon:"💆",bg:"#EEF2FF",rating:"4.9",reviews:128,about:"Professional deep tissue massage targeting muscle tension and chronic pain. Perfect for stress relief and recovery after intense workouts.",revs:[{n:"Priya S",c:"#7C5CF5",t:"Amazing session! Felt completely relaxed.",s:"⭐⭐⭐⭐⭐"},{n:"Amit K",c:"#4F7EF5",t:"Very professional, highly recommend.",s:"⭐⭐⭐⭐⭐"}]},
+ {id:2,name:"Haircut & Styling",sub:"45 min · Beauty",price:"₹800",icon:"✂️",bg:"#FEF3C7",rating:"4.8",reviews:215,about:"Premium haircut and styling service by expert stylists. Includes wash, cut, and blowdry. Walk out feeling confident and refreshed.",revs:[{n:"Sneha R",c:"#059669",t:"Best haircut I've had in years!",s:"⭐⭐⭐⭐⭐"},{n:"Kavya M",c:"#DB2777",t:"Great styling, very happy.",s:"⭐⭐⭐⭐"}]},
+ {id:3,name:"Yoga Session",sub:"50 min · Fitness",price:"₹600",icon:"🧘",bg:"#D1FAE5",rating:"4.7",reviews:94,about:"Guided yoga session for all levels. Improve flexibility, reduce stress, and build strength with our certified yoga instructors.",revs:[{n:"Raj P",c:"#D97706",t:"Calm, focused and great energy.",s:"⭐⭐⭐⭐⭐"},{n:"Nisha T",c:"#4F7EF5",t:"Perfect for beginners too!",s:"⭐⭐⭐⭐⭐"}]},
+ {id:4,name:"Home Cleaning",sub:"2 hrs · Home",price:"₹1,500",icon:"🏠",bg:"#FCE7F3",rating:"4.6",reviews:176,about:"Professional home cleaning service. We bring all equipment and eco-friendly supplies. Leave your home spotless without lifting a finger.",revs:[{n:"Meera V",c:"#DC2626",t:"Spotless result, very thorough!",s:"⭐⭐⭐⭐⭐"},{n:"Suresh L",c:"#059669",t:"On time and super clean.",s:"⭐⭐⭐⭐"}]},
+ {id:5,name:"Personal Training",sub:"60 min · Fitness",price:"₹1,800",icon:"💪",bg:"#FEE2E2",rating:"4.9",reviews:63,about:"One-on-one personal training session tailored to your fitness goals. Build muscle, lose weight, or improve endurance with expert guidance.",revs:[{n:"Kiran B",c:"#4F7EF5",t:"Pushed me to new limits!",s:"⭐⭐⭐⭐⭐"},{n:"Pooja D",c:"#7C5CF5",t:"Results in just 2 weeks.",s:"⭐⭐⭐⭐⭐"}]},
+ {id:6,name:"Facial Treatment",sub:"75 min · Beauty",price:"₹2,000",icon:"✨",bg:"#F3E8FF",rating:"4.8",reviews:142,about:"Luxury facial treatment using premium skincare products. Deep cleanse, exfoliate, and hydrate for glowing, youthful skin.",revs:[{n:"Divya N",c:"#DB2777",t:"Skin feels amazing after!",s:"⭐⭐⭐⭐⭐"},{n:"Asha G",c:"#D97706",t:"Worth every rupee.",s:"⭐⭐⭐⭐⭐"}]},
+];
+const CATS=["All","Health","Beauty","Fitness","Home"];
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const DATES=[18,19,20,21,22,23,24];
+const TIMES=["9:00 AM","10:00 AM","11:00 AM","1:00 PM","2:30 PM","4:00 PM","5:30 PM","7:00 PM"];
+const BUSY=[2,5];
+const NOTIFS=[
+ {ico:"📅",bg:"#EEF2FF",title:"Booking confirmed",body:"Deep Tissue Massage on Mon, Mar 18 at 9:00 AM",time:"2 min ago",unread:true},
+ {ico:"⭐",bg:"#FEF3C7",title:"Rate your experience",body:"How was your Haircut & Styling session?",time:"1 hr ago",unread:true},
+ {ico:"🎉",bg:"#D1FAE5",title:"Special offer",body:"Get 20% off your next booking this weekend!",time:"3 hrs ago",unread:false},
+ {ico:"📲",bg:"#FCE7F3",title:"Reminder",body:"Your Yoga Session is tomorrow at 10:00 AM",time:"Yesterday",unread:false},
+];
+
+let curCat="All",selDate=0,selTime=-1,curSvc=null,user={name:"Rahul Sharma",email:"demo@bookeasy.app"},bookings=[],prevScreen="sc-home";
+
+function go(id){
+ document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+ document.getElementById(id).classList.add('on');
+}
+
+function navTo(id,el){
+ go(id);
+ document.querySelectorAll('#sc-home .ni').forEach(n=>n.classList.remove('on'));
+ if(el) el.classList.add('on');
+ else{
+  document.querySelectorAll('#sc-home .ni').forEach(n=>{if(n.dataset.sc===id)n.classList.add('on')});
+ }
+ if(id==='sc-home') go('sc-home');
+ if(id==='sc-mybookings') renderBookings();
+ if(id==='sc-profile') renderProfile();
+}
+
+function buildHome(){
+ // cats
+ const cr=document.getElementById('cat-row');
+ cr.innerHTML=CATS.map(c=>`<div class="cat${c===curCat?' on':''}" onclick="setCat('${c}')">${c}</div>`).join('');
+ // upnext
+ const un=document.getElementById('upnext-wrap');
+ if(bookings.length>0){
+  const b=bookings[bookings.length-1];
+  un.innerHTML=`<div class="upnext"><div class="un-ico">${b.svc.icon}</div><div class="un-info"><div class="un-label">UPCOMING</div><div class="un-name">${b.svc.name}</div><div class="un-time">${b.date} · ${b.time}</div></div><button class="un-btn" onclick="go('sc-mybookings')">View</button></div>`;
+ } else un.innerHTML='';
+ // services
+ const filtered=curCat==="All"?SVCS:SVCS.filter(s=>{
+  const map={Health:"Health",Beauty:"Beauty",Fitness:"Fitness",Home:"Home"};
+  return s.sub.includes(map[curCat]||curCat);
+ });
+ document.getElementById('slist').innerHTML=filtered.map(s=>`
+  <div class="scard" onclick="openDetail(${s.id})">
+   <div class="sico" style="background:${s.bg}">${s.icon}</div>
+   <div class="si"><div class="sn">${s.name}</div><div class="ss">${s.sub}</div></div>
+   <div class="sr"><div class="sp">${s.price}</div><div class="star">⭐ ${s.rating}</div></div>
+   <div style="margin-left:4px;color:var(--color-text-tertiary);font-size:14px">›</div>
+  </div>`).join('');
+}
+
+function setCat(c){curCat=c;buildHome()}
+
+function openDetail(id){
+ curSvc=SVCS.find(s=>s.id===id);
+ prevScreen='sc-home';
+ document.getElementById('sd-img').innerHTML=`<div style="font-size:72px">${curSvc.icon}</div>`;
+ document.getElementById('sd-img').style.background=curSvc.bg;
+ document.getElementById('sd-name').textContent=curSvc.name;
+ document.getElementById('sd-price').textContent=curSvc.price;
+ document.getElementById('sd-meta').innerHTML=`
+  <div class="sd-chip">⏱ ${curSvc.sub.split('·')[0].trim()}</div>
+  <div class="sd-chip">⭐ ${curSvc.rating} (${curSvc.reviews})</div>
+  <div class="sd-chip">📍 At your location</div>`;
+ document.getElementById('sd-about').textContent=curSvc.about;
+ document.getElementById('sd-revs').innerHTML=curSvc.revs.map(r=>`
+  <div class="rev">
+   <div class="rev-top"><div class="rev-av" style="background:${r.c}">${r.n[0]}</div><div><div class="rev-name">${r.n}</div><div class="rev-stars">${r.s}</div></div></div>
+   <div class="rev-txt">${r.t}</div>
+  </div>`).join('');
+ document.getElementById('book-now-btn').onclick=()=>openBooking(id);
+ document.getElementById('detail-back').onclick=()=>go(prevScreen);
+ go('sc-detail');
+}
+
+function openBooking(id){
+ curSvc=SVCS.find(s=>s.id===id);
+ selDate=0;selTime=-1;
+ document.getElementById('bk-svc').innerHTML=`
+  <div class="sico" style="background:${curSvc.bg};width:44px;height:44px;border-radius:12px;flex-shrink:0">${curSvc.icon}</div>
+  <div style="flex:1"><div class="sn">${curSvc.name}</div><div class="ss">${curSvc.sub}</div></div>
+  <div style="font-size:15px;font-weight:500;color:#4F7EF5">${curSvc.price}</div>`;
+ document.getElementById('booking-back').onclick=()=>go('sc-detail');
+ buildDateGrid();buildTimeGrid();
+ go('sc-booking');
+}
+
+function buildDateGrid(){
+ document.getElementById('dgrid').innerHTML=DATES.map((d,i)=>`
+  <div class="dc${i===selDate?' on':''}" onclick="pickDate(${i})">
+   <div class="dd">${DAYS[i]}</div><div class="dn">${d}</div>
+  </div>`).join('');
+}
+function buildTimeGrid(){
+ document.getElementById('tgrid').innerHTML=TIMES.map((t,i)=>`
+  <div class="tc${i===selTime?' on':''}${BUSY.includes(i)?' busy':''}" onclick="${BUSY.includes(i)?'showToast("This slot is already booked")':'pickTime('+i+')'}">
+   ${t}${BUSY.includes(i)?'<br><span style="font-size:10px;opacity:.6">Booked</span>':''}
+  </div>`).join('');
+}
+function pickDate(i){selDate=i;buildDateGrid()}
+function pickTime(i){selTime=i;buildTimeGrid()}
+
+function doConfirm(){
+ if(selTime===-1){showToast("Please select a time slot first");return}
+ showLoading("Booking your appointment...",()=>{
+  const d=DAYS[selDate]+", Mar "+DATES[selDate];
+  const t=TIMES[selTime];
+  const id="BK"+Math.floor(Math.random()*90000+10000);
+  bookings.push({svc:curSvc,date:d,time:t,id,note:document.getElementById('bk-note').value,status:"Confirmed"});
+  document.getElementById('bk-badge').style.display='flex';
+  document.getElementById('bk-badge').textContent=bookings.length;
+  document.getElementById('sumcard').innerHTML=`
+   <div class="srow"><span class="sk">Service</span><span class="sv">${curSvc.name}</span></div>
+   <div class="srow"><span class="sk">Date</span><span class="sv">${d}</span></div>
+   <div class="srow"><span class="sk">Time</span><span class="sv">${t}</span></div>
+   <div class="srow"><span class="sk">Price</span><span class="sv">${curSvc.price}</span></div>
+   <div class="srow"><span class="sk">Status</span><span class="sv" style="color:#059669">✓ Confirmed</span></div>`;
+  document.getElementById('bid').textContent="Booking ID: "+id;
+  renderProfile();
+  go('sc-confirm');
+ });
+}
+
+function renderBookings(){
+ const el=document.getElementById('bklist');
+ if(bookings.length===0){
+  el.innerHTML=`<div class="empty"><div class="empty-ico">📅</div><div>No bookings yet</div><button class="btn bp" style="width:auto;padding:10px 24px;margin-top:6px" onclick="navTo('sc-home',null)">Browse services</button></div>`;
+  return;
+ }
+ el.innerHTML=bookings.slice().reverse().map((b,i)=>`
+  <div class="bkitem" onclick="showToast('Booking ID: ${b.id}')">
+   <div class="bki-top">
+    <div class="bki-ico" style="background:${b.svc.bg}">${b.svc.icon}</div>
+    <div><div class="bki-name">${b.svc.name}</div><div class="bki-sub">${b.svc.sub}</div></div>
+    <div class="badge green">Confirmed</div>
+   </div>
+   <div class="bki-row">
+    <div class="bki-detail">📅 ${b.date}</div>
+    <div class="bki-detail">⏰ ${b.time}</div>
+    <div class="bki-detail">💰 ${b.svc.price}</div>
+   </div>
+   ${b.note?`<div style="font-size:11px;color:var(--color-text-tertiary);margin-top:8px;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary)">Note: ${b.note}</div>`:''}
+  </div>`).join('');
+}
+
+function goNotif(){
+ document.getElementById('notif-dot').style.display='none';
+ const el=document.getElementById('nlist');
+ el.innerHTML=NOTIFS.map(n=>`
+  <div class="nitem">
+   <div class="n-ico" style="background:${n.bg}">${n.ico}</div>
+   <div style="flex:1">
+    <div class="n-title">${n.title}</div>
+    <div class="n-body">${n.body}</div>
+    <div class="n-time">${n.time}</div>
+   </div>
+   ${n.unread?'<div class="unread-dot"></div>':''}
+  </div>`).join('');
+ go('sc-notif');
+}
+
+function renderProfile(){
+ document.getElementById('prof-av').textContent=user.name[0];
+ document.getElementById('prof-name').textContent=user.name;
+ document.getElementById('prof-email').textContent=user.email;
+ document.getElementById('ps-total').textContent=bookings.length;
+}
+
+function doSearch(){
+ const q=document.getElementById('sinp').value.toLowerCase();
+ const res=q?SVCS.filter(s=>s.name.toLowerCase().includes(q)||s.sub.toLowerCase().includes(q)):SVCS;
+ document.getElementById('res-label').textContent=q?`${res.length} result${res.length!==1?'s':''} for "${document.getElementById('sinp').value}"`:'All services';
+ document.getElementById('sres').innerHTML=res.map(s=>`
+  <div class="scard" onclick="openDetail(${s.id});prevScreen='sc-search'">
+   <div class="sico" style="background:${s.bg}">${s.icon}</div>
+   <div class="si"><div class="sn">${s.name}</div><div class="ss">${s.sub}</div></div>
+   <div class="sr"><div class="sp">${s.price}</div><div class="star">⭐ ${s.rating}</div></div>
+  </div>`).join('');
+}
+
+function showCalModal(){document.getElementById('cal-modal').classList.add('on')}
+function hideCalModal(e){if(!e||e.target===document.getElementById('cal-modal'))document.getElementById('cal-modal').classList.remove('on')}
+function calPicked(name){document.getElementById('cal-modal').classList.remove('on');showLoading("Adding to "+name+"...",()=>showToast("Added to "+name+" ✅"))}
+
+function doLogin(){
+ const e=document.getElementById('li-email').value;
+ const p=document.getElementById('li-pass').value;
+ const err=document.getElementById('login-err');
+ if(!e||!p){err.style.display='block';err.textContent="Please fill in all fields";return}
+ if(e!=="demo@bookeasy.app"||p!=="password"){err.style.display='block';err.textContent="Invalid credentials. Use demo@bookeasy.app / password";return}
+ err.style.display='none';
+ user={name:"Rahul Sharma",email:e};
+ showLoading("Signing in...",()=>{buildHome();navTo('sc-home',null);document.querySelector('#sc-home .ni[data-sc=sc-home]').classList.add('on')});
+}
+
+function doRegister(){
+ const n=document.getElementById('r-name').value;
+ const e=document.getElementById('r-email').value;
+ const p=document.getElementById('r-pass').value;
+ if(!n||!e||!p){showToast("Please fill all required fields");return}
+ user={name:n,email:e};
+ showLoading("Creating your account...",()=>{buildHome();navTo('sc-home',null);showToast("Welcome to BookEasy, "+n.split(' ')[0]+"! 🎉")});
+}
+
+function doLogout(){
+ showLoading("Signing out...",()=>{bookings=[];selDate=0;selTime=-1;go('sc-login');showToast("Signed out successfully")});
+}
+
+function showLoading(msg,cb){
+ const ov=document.getElementById('lov');
+ document.getElementById('lov-txt').textContent=msg;
+ ov.style.display='flex';
+ setTimeout(()=>{ov.style.display='none';cb()},1200);
+}
+
+function showToast(msg){
+ const t=document.getElementById('toast');
+ t.textContent=msg;t.classList.add('on');
+ clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2500);
+}
+
+// Init
+buildHome();
+doSearch();
+setTimeout(()=>go('sc-login'),1600);
+</script>
